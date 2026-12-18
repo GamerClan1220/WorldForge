@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WorldForge</title>
+<link rel="stylesheet" href="css/main.css">
+<script src="config.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#home"><span class="brandmark">W</span> WorldForge</a>
+  <nav id="nav">
+    <button data-page="home" class="active">Home</button><button data-page="explore">Explore</button>
+    <button data-page="account">Account</button><button data-page="drive">Drive</button>
+    <button data-page="settings">Settings</button><button data-page="help">Help</button>
+  </nav>
+  <button id="openStudio" class="primary small">Open Studio</button>
+</header>
+<main>
+<section id="home" class="page active">
+  <div class="hero"><div><p class="eyebrow">PLAY · CREATE · EXPLORE</p><h1>Your next world<br><span>starts here.</span></h1>
+  <p>Discover player-made worlds, test new mechanics, and build something of your own.</p>
+  <div class="actions"><button class="primary" data-go="explore">Explore games</button><button class="secondary" id="heroStudio">Open Studio</button></div></div>
+  <div class="hero-card"><div class="orb"></div><div class="hero-card-bottom"><b>WORLD FORGE</b><span>Make your world.</span></div></div></div>
+  <div class="section-head"><div><p class="eyebrow">GET STARTED</p><h2>Starter experiences</h2></div><button class="text-button" data-go="explore">See all →</button></div>
+  <div class="game-grid" id="homeGames"></div>
+</section>
+<section id="explore" class="page">
+  <p class="eyebrow">DISCOVER WORLDS</p><h1>Explore</h1><p class="muted">Choose a game to see its details before launching the Client.</p>
+  <div class="game-grid" id="exploreGames"></div>
+</section>
+<section id="gameInfo" class="page">
+  <button class="text-button" data-go="explore">← Back to Explore</button>
+  <div id="gameDetail"></div>
+</section>
+<section id="account" class="page">
+  <p class="eyebrow">YOUR WORLDFORGE</p><h1>Account</h1>
+  <div class="panel"><h2>Profile</h2><p class="muted">Your existing account and profile features remain connected through your current Supabase setup.</p>
+  <p id="emailStatus">Email verification status is available after connecting your account.</p><button class="secondary" id="verifyEmail">Send verification email</button></div>
+</section>
+<section id="drive" class="page">
+  <p class="eyebrow">DOWNLOADS</p><h1>WorldForge Drive</h1>
+  <p class="muted">Choose the application for your device.</p>
+  <div class="download-grid">
+    <article class="panel"><span class="tag">WINDOWS</span><h2>WorldForge Client</h2><p>Play games selected from the WorldForge website.</p><button class="primary" disabled>Download — installer in development</button></article>
+    <article class="panel"><span class="tag">WINDOWS</span><h2>WorldForge Studio</h2><p>Create, edit, test, and publish your worlds.</p><button class="primary" disabled>Download — installer in development</button></article>
+    <article class="panel android-download">
+      <div class="android-app-picture">
+        <img src="images/worldforge-android-client.svg" alt="WorldForge Android Client app icon">
+      </div>
+      <div class="android-download-info">
+        <span class="tag">ANDROID</span>
+        <h2>WorldForge Client</h2>
+        <p>Download and install the Android Client, then return to the website to launch supported games.</p>
+        <a class="primary download-now" href="downloads/WorldForge_Android_Client.apk" download>Download Now</a>
+        <p class="download-note">Android APK · Install from your downloaded file</p>
+      </div>
+    </article>
+    <article class="panel"><span class="tag">APPLE iOS</span><h2>WorldForge Client</h2><p>Open the iOS Client on your iPhone or iPad. In Safari, tap Share, then Add to Home Screen to install it.</p><a class="primary" href="ios-client/index.html">Open iOS Client</a><p class="download-note">iPhone and iPad · Free web app install</p></article>
+    <article class="panel"><span class="tag">APPLE MAC</span><h2>Unavailable</h2><p>Not available at this time.</p></article>
+    <article class="panel"><span class="tag">LINUX</span><h2>Unavailable</h2><p>Not available right now.</p></article>
+  </div>
+</section>
+<section id="settings" class="page">
+  <p class="eyebrow">PREFERENCES</p><h1>Settings</h1>
+  <div class="settings-list">
+    <div class="panel setting"><div><h2>Maximum FPS</h2><p class="muted">Preferred frame-rate cap for supported Client builds.</p></div><select id="fps"><option>30</option><option selected>60</option><option>90</option><option>120</option><option>144</option><option value="0">Unlimited</option></select></div>
+    <div class="panel setting"><div><h2>Master volume</h2><p class="muted">Adjust game audio.</p></div><div class="inline"><input id="volume" type="range" min="0" max="100" value="80"><span id="volumeValue">80%</span></div></div>
+    <div class="panel setting"><div><h2>Accessibility</h2><p class="muted">Improve readability.</p></div><div class="checks"><label><input id="contrast" type="checkbox"> High contrast</label><label><input id="largeText" type="checkbox"> Larger text</label></div></div>
+    <div class="panel setting"><div><h2>Motion</h2><p class="muted">Reduce interface animations.</p></div><label><input id="reducedMotion" type="checkbox"> Reduce motion</label></div>
+  </div><p class="muted">Preferences are saved in this browser. Client builds will need their own settings sync.</p>
+</section>
+<section id="help" class="page"><p class="eyebrow">SUPPORT</p><h1>Help</h1><div class="panel"><h2>Getting started</h2><p>Use Explore to choose a game. On desktop, install the WorldForge Client before selecting Play. Use Open Studio to launch the Windows Studio application.</p><p>Mobile players install the Android or iOS Client, then return to the game page and tap Play.</p></div></section>
+</main>
+<footer>WorldForge <span>Build your world.</span></footer>
+<script src="js/app.js"></script>
+</body>
+</html>
