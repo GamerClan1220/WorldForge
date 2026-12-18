@@ -1,0 +1,2 @@
+<h1>iOS WorldForge Client — implementation notes</h1>
+<p>Build a native iOS app and distribute through Apple&#39;s supported signing and distribution process. Website game page -&gt; Play -&gt; Universal Link opens installed Client with a validated launch token. Implement joystick, jump, drag camera, pinch zoom, health and animation states. An arbitrary file download is not equivalent to a signed iOS app. App build not included.</p>
