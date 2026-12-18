@@ -1,0 +1,1 @@
+<p>Mechanics Test specification: test movement, WASD/arrows, jump, mouse capture, camera look, scroll zoom, mobile joystick, jump button, drag camera, pinch zoom, health updates, and idle/walk/run/jump/fall/land animation transitions.</p>
