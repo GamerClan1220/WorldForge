@@ -1,8 +1,10 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WorldForge</title><link rel="stylesheet" href="css/main.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WorldForge</title>
+<link rel="stylesheet" href="css/main.css">
 <script src="config.js"></script>
 </head>
 <body>
@@ -38,11 +40,23 @@
   <p id="emailStatus">Email verification status is available after connecting your account.</p><button class="secondary" id="verifyEmail">Send verification email</button></div>
 </section>
 <section id="drive" class="page">
-  <p class="eyebrow">DOWNLOADS</p><h1>WorldForge Drive</h1><p class="muted">Choose the application for your device. Installers will be linked here when signed builds are ready.</p>
+  <p class="eyebrow">DOWNLOADS</p><h1>WorldForge Drive</h1>
+  <p class="muted">Choose the application for your device.</p>
   <div class="download-grid">
     <article class="panel"><span class="tag">WINDOWS</span><h2>WorldForge Client</h2><p>Play games selected from the WorldForge website.</p><button class="primary" disabled>Download — installer in development</button></article>
     <article class="panel"><span class="tag">WINDOWS</span><h2>WorldForge Studio</h2><p>Create, edit, test, and publish your worlds.</p><button class="primary" disabled>Download — installer in development</button></article>
-    <article class="panel"><span class="tag">ANDROID</span><h2>WorldForge Client</h2><p>Install the Android Client and launch games from the website.</p><button class="secondary" disabled>APK — in development</button></article>
+    <article class="panel android-download">
+      <div class="android-app-picture">
+        <img src="images/worldforge-android-client.svg" alt="WorldForge Android Client app icon">
+      </div>
+      <div class="android-download-info">
+        <span class="tag">ANDROID</span>
+        <h2>WorldForge Client</h2>
+        <p>Download and install the Android Client, then return to the website to launch supported games.</p>
+        <a class="primary download-now" href="downloads/WorldForge_Android_Client.apk" download>Download Now</a>
+        <p class="download-note">Android APK · Install from your downloaded file</p>
+      </div>
+    </article>
     <article class="panel"><span class="tag">APPLE iOS</span><h2>WorldForge Client</h2><p>iPhone and iPad distribution will use an Apple-approved installation method.</p><button class="secondary" disabled>iOS build — in development</button></article>
     <article class="panel"><span class="tag">APPLE MAC</span><h2>Unavailable</h2><p>Not available at this time.</p></article>
     <article class="panel"><span class="tag">LINUX</span><h2>Unavailable</h2><p>Not available right now.</p></article>
@@ -61,4 +75,5 @@
 </main>
 <footer>WorldForge <span>Build your world.</span></footer>
 <script src="js/app.js"></script>
-</body></html>
+</body>
+</html>
