@@ -1,0 +1,1 @@
+<p>World Obby specification: 180 stages split into nine 20-stage sections: Very Easy, Easy, Easy-Medium, Medium, Medium-Hard, Hard, Very Hard, Extreme, Master. Give each section its own visual theme and obstacle language; add checkpoints and per-player progress.</p>
