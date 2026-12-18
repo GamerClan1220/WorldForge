@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#171b43"/><stop offset=".55" stop-color="#24265c"/><stop offset="1" stop-color="#073e55"/></linearGradient>
+ <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9b83ff"/><stop offset="1" stop-color="#43dce9"/></linearGradient>
+ <linearGradient id="w" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c3a5ff"/><stop offset=".5" stop-color="#7d7bff"/><stop offset="1" stop-color="#4de0e5"/></linearGradient>
+ <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="13"/></filter>
+</defs>
+<rect width="512" height="512" rx="92" fill="url(#bg)"/>
+<circle cx="256" cy="228" r="168" fill="none" stroke="#55dce8" stroke-opacity=".25" stroke-width="3"/>
+<circle cx="256" cy="228" r="135" fill="none" stroke="#a18aff" stroke-opacity=".3" stroke-width="2" stroke-dasharray="8 13"/>
+<ellipse cx="256" cy="385" rx="150" ry="24" fill="#000" opacity=".35" filter="url(#shadow)"/>
+<g transform="translate(256 225)">
+ <rect x="-103" y="-148" width="206" height="296" rx="34" fill="#0a1026" stroke="url(#edge)" stroke-width="9" transform="rotate(-8)"/>
+ <rect x="-86" y="-128" width="172" height="253" rx="22" fill="#18264a" transform="rotate(-8)"/>
+ <path d="M-66 62 L-24 -73 L13 26 L50 -73 L89 62 L54 62 L12 -31 L-25 62Z" fill="url(#w)" stroke="#e2faff" stroke-opacity=".65" stroke-width="3" transform="rotate(-8)"/>
+ <circle cx="0" cy="-103" r="5" fill="#7e91c9"/>
+</g>
+<g fill="#53d7e8"><path d="M83 126l22-13 22 13v26l-22 13-22-13z" opacity=".85"/><path d="M386 315l20-12 20 12v23l-20 12-20-12z" opacity=".7"/></g>
+<g fill="#9c89ff"><path d="M390 115l17-10 17 10v20l-17 10-17-10z" opacity=".8"/><path d="M95 335l14-8 14 8v16l-14 8-14-8z" opacity=".75"/></g>
+<text x="256" y="452" text-anchor="middle" font-family="Arial,sans-serif" font-size="29" font-weight="800" letter-spacing="5" fill="#f5f7ff">WORLDFORGE</text>
+<text x="256" y="480" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="4" fill="#62dce8">ANDROID CLIENT</text>
+</svg>
