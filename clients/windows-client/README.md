@@ -1,0 +1,2 @@
+<h1>Windows WorldForge Client — implementation notes</h1>
+<p>Required behavior: website game detail -&gt; Play -&gt; securely launch installed Client with selected game ID and short-lived launch token. Also support normal launch to a library/home screen. Implement game validation, authentication, game runtime, desktop controls, health/animation systems, and safe updates. Do not trust arbitrary game IDs or executable paths from URL parameters. Installer not included.</p>
