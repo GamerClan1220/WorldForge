@@ -1,6 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
+<style>
+/* Keep download links visually consistent with WorldForge's rounded action buttons. */
+a.primary.download-now{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:13px 19px;border:0;border-radius:10px;background:linear-gradient(110deg,#8b7cff,#5c9dff);color:#fff;font:600 14px 'DM Sans',sans-serif;text-decoration:none;line-height:1.2;box-sizing:border-box;vertical-align:middle;transition:transform .18s,filter .18s}
+a.primary.download-now:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.ios-download .download-note{font-size:12px;color:var(--muted);margin:10px 0 0}
+</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>WorldForge</title>
@@ -57,7 +63,7 @@
         <p class="download-note">Android APK · Install from your downloaded file</p>
       </div>
     </article>
-    <article class="panel"><span class="tag">APPLE iOS</span><h2>WorldForge Client</h2><p>Open the iOS Client on your iPhone or iPad. In Safari, tap Share, then Add to Home Screen to install it.</p><a class="primary" href="ios-client/index.html">Open iOS Client</a><p class="download-note">iPhone and iPad · Free web app install</p></article>
+    <article class="panel ios-download"><span class="tag">APPLE iOS</span><h2>WorldForge Client</h2><p>Open the iOS Client on your iPhone or iPad. In Safari, tap Share, then Add to Home Screen to install it.</p><a class="primary download-now" href="ios-client/index.html">Open iOS Client</a><p class="download-note">iPhone and iPad · Free web app install</p></article>
     <article class="panel"><span class="tag">APPLE MAC</span><h2>Unavailable</h2><p>Not available at this time.</p></article>
     <article class="panel"><span class="tag">LINUX</span><h2>Unavailable</h2><p>Not available right now.</p></article>
   </div>
