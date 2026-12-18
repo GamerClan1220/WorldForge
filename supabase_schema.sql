@@ -1,0 +1,2 @@
+-- Preserve and continue using your existing Supabase schema.
+-- No database migration is required for this static UI prototype.
