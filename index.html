@@ -1,24 +1,24 @@
 <!doctype html>
 <html lang="en">
 <head>
-<style>
-/* Keep download links visually consistent with WorldForge's rounded action buttons. */
-a.primary.download-now{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:13px 19px;border:0;border-radius:10px;background:linear-gradient(110deg,#8b7cff,#5c9dff);color:#fff;font:600 14px 'DM Sans',sans-serif;text-decoration:none;line-height:1.2;box-sizing:border-box;vertical-align:middle;transition:transform .18s,filter .18s}
-a.primary.download-now:hover{transform:translateY(-2px);filter:brightness(1.12)}
-.ios-download .download-note{font-size:12px;color:var(--muted);margin:10px 0 0}
-</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>WorldForge</title>
 <link rel="stylesheet" href="css/main.css">
 <script src="config.js"></script>
+
+<style>
+.account-accent{color:var(--cyan)}.auth-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr);gap:18px;max-width:920px;margin-top:25px}.auth-panel,.auth-benefits{padding:26px}.auth-panel h2,.auth-benefits h2{font:600 24px 'Space Grotesk';margin:18px 0 8px}.auth-tabs{display:flex;gap:8px;border-bottom:1px solid var(--line);padding-bottom:12px}.auth-tab{color:var(--muted);background:transparent}.auth-tab.active{background:var(--panel2);color:white}.auth-field{display:block;color:var(--text);font-size:13px;font-weight:600;margin:17px 0}.auth-field input{display:block;width:100%;margin-top:8px;padding:13px 14px;border:1px solid var(--line);border-radius:10px;background:#0b1728;color:white;font:400 15px 'DM Sans';outline:none}.auth-field input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #8b7cff25}.auth-submit{width:100%;margin-top:10px}.auth-links{display:flex;justify-content:flex-end;margin-top:12px}.auth-message{min-height:22px;color:var(--cyan);line-height:1.5;font-size:13px;overflow-wrap:anywhere}.auth-footnote,.security-note p{font-size:12px;line-height:1.6;color:var(--muted)}.auth-benefits{align-self:start}.security-note{border-top:1px solid var(--line);margin-top:25px;padding-top:18px}.profile-status{padding:14px;border-radius:12px;background:var(--panel2);color:var(--muted);margin:20px 0} [hidden]{display:none!important}
+@media(max-width:700px){.auth-layout{grid-template-columns:1fr}.auth-panel,.auth-benefits{padding:20px}}
+</style>
+
 </head>
 <body>
 <header class="topbar">
   <a class="brand" href="#home"><span class="brandmark">W</span> WorldForge</a>
   <nav id="nav">
     <button data-page="home" class="active">Home</button><button data-page="explore">Explore</button>
-    <button data-page="account">Account</button><button data-page="drive">Drive</button>
+    <button data-page="account" id="accountNav">Sign in</button><button data-page="drive">Drive</button>
     <button data-page="settings">Settings</button><button data-page="help">Help</button>
   </nav>
   <button id="openStudio" class="primary small">Open Studio</button>
@@ -41,9 +41,30 @@ a.primary.download-now:hover{transform:translateY(-2px);filter:brightness(1.12)}
   <div id="gameDetail"></div>
 </section>
 <section id="account" class="page">
-  <p class="eyebrow">YOUR WORLDFORGE</p><h1>Account</h1>
-  <div class="panel"><h2>Profile</h2><p class="muted">Your existing account and profile features remain connected through your current Supabase setup.</p>
-  <p id="emailStatus">Email verification status is available after connecting your account.</p><button class="secondary" id="verifyEmail">Send verification email</button></div>
+  <p class="eyebrow">YOUR WORLDFORGE</p><h1>Your account<span class="account-accent">.</span></h1>
+  <div class="auth-layout">
+    <div class="panel auth-panel" id="authSignedOut">
+      <div class="auth-tabs"><button class="auth-tab active" id="showSignIn" type="button">Sign in</button><button class="auth-tab" id="showSignUp" type="button">Create account</button></div>
+      <h2 id="authHeading">Welcome back</h2>
+      <p class="muted" id="authIntro">Sign in to access your WorldForge account.</p>
+      <form id="authForm">
+        <label id="usernameField" class="auth-field" hidden>Username<input id="authUsername" type="text" autocomplete="username" minlength="3" maxlength="20" placeholder="Choose a username"></label>
+        <label class="auth-field">Email address<input id="authEmail" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+        <label class="auth-field">Password<input id="authPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters"></label>
+        <button class="primary auth-submit" id="authSubmit" type="submit">Sign in</button>
+      </form>
+      <div class="auth-links"><button class="text-button" id="forgotPassword" type="button">Forgot password?</button></div>
+      <p id="authMessage" class="auth-message" role="status" aria-live="polite"></p>
+      <p class="auth-footnote">Accounts use your email and password. New accounts require a unique username and email address.</p>
+    </div>
+    <div class="panel auth-panel auth-profile" id="authSignedIn" hidden>
+      <span class="tag">SIGNED IN</span><h2 id="profileName">Welcome!</h2><p class="muted" id="profileEmail"></p>
+      <div class="profile-status" id="profileStatus">Your WorldForge account is connected.</div>
+      <button class="secondary auth-submit" id="signOutButton" type="button">Sign out</button>
+      <p id="signedInMessage" class="auth-message" role="status" aria-live="polite"></p>
+    </div>
+    <aside class="panel auth-benefits"><span class="tag">WORLDFORGE ACCOUNT</span><h2>Your worlds. Your community.</h2><p class="muted">Sign in to use account-connected WorldForge features, such as your profile and community activity.</p><div class="security-note"><b>Account security</b><p class="muted">Use a strong password and verify your email address. Never share your password or verification codes.</p></div></aside>
+  </div>
 </section>
 <section id="drive" class="page">
   <p class="eyebrow">DOWNLOADS</p><h1>WorldForge Drive</h1>
@@ -63,7 +84,7 @@ a.primary.download-now:hover{transform:translateY(-2px);filter:brightness(1.12)}
         <p class="download-note">Android APK · Install from your downloaded file</p>
       </div>
     </article>
-    <article class="panel ios-download"><span class="tag">APPLE iOS</span><h2>WorldForge Client</h2><p>Open the iOS Client on your iPhone or iPad. In Safari, tap Share, then Add to Home Screen to install it.</p><a class="primary download-now" href="ios-client/index.html">Open iOS Client</a><p class="download-note">iPhone and iPad · Free web app install</p></article>
+    <article class="panel"><span class="tag">APPLE iOS</span><h2>WorldForge Client</h2><p>iPhone and iPad distribution will use an Apple-approved installation method.</p><button class="secondary" disabled>iOS build — in development</button></article>
     <article class="panel"><span class="tag">APPLE MAC</span><h2>Unavailable</h2><p>Not available at this time.</p></article>
     <article class="panel"><span class="tag">LINUX</span><h2>Unavailable</h2><p>Not available right now.</p></article>
   </div>
@@ -81,5 +102,7 @@ a.primary.download-now:hover{transform:translateY(-2px);filter:brightness(1.12)}
 </main>
 <footer>WorldForge <span>Build your world.</span></footer>
 <script src="js/app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/auth.js"></script>
 </body>
 </html>
