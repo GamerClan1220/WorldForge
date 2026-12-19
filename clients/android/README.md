@@ -1,5 +1,5 @@
 # Android WorldForge Client
 
-The repository currently includes `downloads/WorldForge_Android_Client.apk`. The website also includes a universal installable web client at `ios-client/` which works in supported Android browsers and can be added to the home screen.
+The repository includes the existing `downloads/WorldForge_Android_Client.apk` (preserved, not rebuilt in this update). The universal browser/PWA player in `ios-client/` is also available on Android. Its current online foundation uses the same Supabase Auth project, loads published community worlds, saves cloud library entries, and joins private Realtime multiplayer sessions after the SQL migration is applied.
 
-The browser client currently provides a local 3D gameplay prototype with movement, jumping, camera look, and touch controls. The APK's internal implementation and online game-launch integration still need separate verification. Multiplayer, secure short-lived launch tokens, cloud world loading, and account sync are not yet connected.
+The APK's internal implementation and integration with the new online services have not been verified or rebuilt here. The new online functionality is currently implemented in the browser/PWA client source.
