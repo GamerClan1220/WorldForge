@@ -10,6 +10,9 @@
 <style>
 .account-accent{color:var(--cyan)}.auth-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr);gap:18px;max-width:920px;margin-top:25px}.auth-panel,.auth-benefits{padding:26px}.auth-panel h2,.auth-benefits h2{font:600 24px 'Space Grotesk';margin:18px 0 8px}.auth-tabs{display:flex;gap:8px;border-bottom:1px solid var(--line);padding-bottom:12px}.auth-tab{color:var(--muted);background:transparent}.auth-tab.active{background:var(--panel2);color:white}.auth-field{display:block;color:var(--text);font-size:13px;font-weight:600;margin:17px 0}.auth-field input{display:block;width:100%;margin-top:8px;padding:13px 14px;border:1px solid var(--line);border-radius:10px;background:#0b1728;color:white;font:400 15px 'DM Sans';outline:none}.auth-field input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #8b7cff25}.auth-submit{width:100%;margin-top:10px}.auth-links{display:flex;justify-content:flex-end;margin-top:12px}.auth-message{min-height:22px;color:var(--cyan);line-height:1.5;font-size:13px;overflow-wrap:anywhere}.auth-footnote,.security-note p{font-size:12px;line-height:1.6;color:var(--muted)}.auth-benefits{align-self:start}.security-note{border-top:1px solid var(--line);margin-top:25px;padding-top:18px}.profile-status{padding:14px;border-radius:12px;background:var(--panel2);color:var(--muted);margin:20px 0} [hidden]{display:none!important}
 @media(max-width:700px){.auth-layout{grid-template-columns:1fr}.auth-panel,.auth-benefits{padding:20px}}
+
+.account-profile-head{display:flex;align-items:center;gap:16px;margin-bottom:18px}.account-avatar{width:58px;height:58px;flex:0 0 58px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(135deg,var(--accent),var(--cyan));color:#0b1020;font:700 27px 'Space Grotesk';box-shadow:0 8px 26px #5e65c744}.account-profile-head h2{margin:5px 0 3px}.account-profile-head p{margin:0}.account-settings-head{border-top:1px solid var(--line);padding-top:20px;margin-top:18px}.account-settings-head h2{font:600 23px 'Space Grotesk';margin:7px 0 4px}.auth-profile .settings-list{margin:16px 0}.auth-profile .setting{padding:15px}.auth-profile .setting h3{font:600 15px 'Space Grotesk';margin:0 0 5px}.auth-profile .setting p{font-size:12px}.auth-profile .setting .checks{font-size:12px}.auth-profile .setting input[type=range]{max-width:130px}.auth-profile .setting select{max-width:120px}.account-settings-note{font-size:12px}.download-now{display:inline-flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;text-decoration:none;font-weight:700}.ios-download-button{margin-top:8px}.account-status-pill{display:inline-flex;align-items:center;gap:7px;color:var(--cyan);font-size:11px;font-weight:700;letter-spacing:.5px}.account-status-pill:before{content:'';width:7px;height:7px;border-radius:50%;background:#49d69a;box-shadow:0 0 10px #49d69a}
+
 </style>
 
 </head>
@@ -19,7 +22,7 @@
   <nav id="nav">
     <button data-page="home" class="active">Home</button><button data-page="explore">Explore</button>
     <button data-page="account" id="accountNav">Sign in</button><button data-page="drive">Drive</button>
-    <button data-page="settings">Settings</button><button data-page="help">Help</button>
+    <button data-page="help">Help</button>
   </nav>
   <button id="openStudio" class="primary small">Open Studio</button>
 </header>
@@ -41,7 +44,7 @@
   <div id="gameDetail"></div>
 </section>
 <section id="account" class="page">
-  <p class="eyebrow">YOUR WORLDFORGE</p><h1>Your account<span class="account-accent">.</span></h1>
+  <p class="eyebrow">YOUR WORLDFORGE</p><h1>Account<span class="account-accent">.</span></h1>
   <div class="auth-layout">
     <div class="panel auth-panel" id="authSignedOut">
       <div class="auth-tabs"><button class="auth-tab active" id="showSignIn" type="button">Sign in</button><button class="auth-tab" id="showSignUp" type="button">Create account</button></div>
@@ -55,26 +58,37 @@
       </form>
       <div class="auth-links"><button class="text-button" id="forgotPassword" type="button">Forgot password?</button></div>
       <p id="authMessage" class="auth-message" role="status" aria-live="polite"></p>
-      <p class="auth-footnote">Accounts use your email and password. New accounts require a unique username and email address.</p>
+      <p class="auth-footnote">Use your email and password to access your WorldForge account. New accounts need a unique username and email address.</p>
     </div>
     <div class="panel auth-panel auth-profile" id="authSignedIn" hidden>
-      <span class="tag">SIGNED IN</span><h2 id="profileName">Welcome!</h2><p class="muted" id="profileEmail"></p>
+      <div class="account-profile-head">
+        <div class="account-avatar" id="profileAvatar">W</div>
+        <div><span class="tag">SIGNED IN</span><h2 id="profileName">Welcome!</h2><p class="muted" id="profileEmail"></p></div>
+      </div>
       <div class="profile-status" id="profileStatus">Your WorldForge account is connected.</div>
+      <div class="account-settings-head"><div><span class="tag">PREFERENCES</span><h2>Account Settings</h2><p class="muted">Manage your WorldForge experience.</p></div></div>
+      <div class="settings-list">
+        <div class="panel setting"><div><h3>Maximum FPS</h3><p class="muted">Preferred frame-rate cap.</p></div><select id="fps"><option>30</option><option selected>60</option><option>90</option><option>120</option><option>144</option><option value="0">Unlimited</option></select></div>
+        <div class="panel setting"><div><h3>Master volume</h3><p class="muted">Adjust game audio.</p></div><div class="inline"><input id="volume" type="range" min="0" max="100" value="80"><span id="volumeValue">80%</span></div></div>
+        <div class="panel setting"><div><h3>Accessibility</h3><p class="muted">Improve readability.</p></div><div class="checks"><label><input id="contrast" type="checkbox"> High contrast</label><label><input id="largeText" type="checkbox"> Larger text</label></div></div>
+        <div class="panel setting"><div><h3>Motion</h3><p class="muted">Reduce interface animations.</p></div><label><input id="reducedMotion" type="checkbox"> Reduce motion</label></div>
+      </div>
+      <p class="muted account-settings-note">Preferences are saved on this device.</p>
       <button class="secondary auth-submit" id="signOutButton" type="button">Sign out</button>
       <p id="signedInMessage" class="auth-message" role="status" aria-live="polite"></p>
     </div>
-    <aside class="panel auth-benefits"><span class="tag">WORLDFORGE ACCOUNT</span><h2>Your worlds. Your community.</h2><p class="muted">Sign in to use account-connected WorldForge features, such as your profile and community activity.</p><div class="security-note"><b>Account security</b><p class="muted">Use a strong password and verify your email address. Never share your password or verification codes.</p></div></aside>
+    <aside class="panel auth-benefits" id="authBenefits"><span class="tag">WORLDFORGE ACCOUNT</span><h2>Your worlds. Your community.</h2><p class="muted">Sign in to access your profile and account-connected community features.</p><div class="security-note"><b>Account security</b><p class="muted">Use a strong password and verify your email address. Never share your password or verification codes.</p></div></aside>
   </div>
 </section>
 <section id="drive" class="page">
   <p class="eyebrow">DOWNLOADS</p><h1>WorldForge Drive</h1>
   <p class="muted">Choose the application for your device.</p>
   <div class="download-grid">
-    <article class="panel"><span class="tag">WINDOWS</span><h2>WorldForge Client</h2><p>Play games selected from the WorldForge website.</p><button class="primary" disabled>Download — installer in development</button></article>
+    <article class="panel"><span class="tag">WINDOWS · DESKTOP</span><h2>WorldForge Client</h2><p>Play worlds in the browser-based client now. A native Windows installer is still being developed.</p><a class="primary download-now" href="ios-client/index.html">Open WorldForge Client</a><p class="download-note">Browser client · Windows installer coming later</p></article>
     <article class="panel"><span class="tag">WINDOWS</span><h2>WorldForge Studio</h2><p>Create, edit, test, and publish your worlds.</p><button class="primary" disabled>Download — installer in development</button></article>
     <article class="panel android-download">
       <div class="android-app-picture">
-        <img src="images/worldforge-android-client.svg" alt="WorldForge Android Client app icon">
+        <img src="images/WorldForge_Android_Client.svg" alt="WorldForge Android Client app icon">
       </div>
       <div class="android-download-info">
         <span class="tag">ANDROID</span>
@@ -82,23 +96,15 @@
         <p>Download and install the Android Client, then return to the website to launch supported games.</p>
         <a class="primary download-now" href="downloads/WorldForge_Android_Client.apk" download>Download Now</a>
         <p class="download-note">Android APK · Install from your downloaded file</p>
+        <a class="secondary download-now" href="ios-client/index.html">Open Web Client</a>
       </div>
     </article>
-    <article class="panel"><span class="tag">APPLE iOS</span><h2>WorldForge Client</h2><p>iPhone and iPad distribution will use an Apple-approved installation method.</p><button class="secondary" disabled>iOS build — in development</button></article>
-    <article class="panel"><span class="tag">APPLE MAC</span><h2>Unavailable</h2><p>Not available at this time.</p></article>
-    <article class="panel"><span class="tag">LINUX</span><h2>Unavailable</h2><p>Not available right now.</p></article>
+    <article class="panel ios-download-card"><span class="tag">APPLE iOS · IPAD · ALL DEVICES</span><h2>WorldForge Client</h2><p>Open the WorldForge Client on iPhone, iPad, Android tablets, and supported desktop browsers. Add it to your Home Screen or install it from your browser menu.</p><a class="primary ios-download-button" href="ios-client/index.html">Open / Install Client</a><p class="ios-install-hint">Web app install · no App Store purchase required</p></article>
+    <article class="panel"><span class="tag">APPLE MAC</span><h2>WorldForge Client</h2><p>Play in your browser or install the web client from the browser menu.</p><a class="primary download-now" href="ios-client/index.html">Open / Install Client</a></article>
+    <article class="panel"><span class="tag">LINUX</span><h2>WorldForge Client</h2><p>Play in your browser or install the web client from a supported browser.</p><a class="primary download-now" href="ios-client/index.html">Open / Install Client</a></article>
   </div>
 </section>
-<section id="settings" class="page">
-  <p class="eyebrow">PREFERENCES</p><h1>Settings</h1>
-  <div class="settings-list">
-    <div class="panel setting"><div><h2>Maximum FPS</h2><p class="muted">Preferred frame-rate cap for supported Client builds.</p></div><select id="fps"><option>30</option><option selected>60</option><option>90</option><option>120</option><option>144</option><option value="0">Unlimited</option></select></div>
-    <div class="panel setting"><div><h2>Master volume</h2><p class="muted">Adjust game audio.</p></div><div class="inline"><input id="volume" type="range" min="0" max="100" value="80"><span id="volumeValue">80%</span></div></div>
-    <div class="panel setting"><div><h2>Accessibility</h2><p class="muted">Improve readability.</p></div><div class="checks"><label><input id="contrast" type="checkbox"> High contrast</label><label><input id="largeText" type="checkbox"> Larger text</label></div></div>
-    <div class="panel setting"><div><h2>Motion</h2><p class="muted">Reduce interface animations.</p></div><label><input id="reducedMotion" type="checkbox"> Reduce motion</label></div>
-  </div><p class="muted">Preferences are saved in this browser. Client builds will need their own settings sync.</p>
-</section>
-<section id="help" class="page"><p class="eyebrow">SUPPORT</p><h1>Help</h1><div class="panel"><h2>Getting started</h2><p>Use Explore to choose a game. On desktop, install the WorldForge Client before selecting Play. Use Open Studio to launch the Windows Studio application.</p><p>Mobile players install the Android or iOS Client, then return to the game page and tap Play.</p></div></section>
+<section id="help" class="page"><p class="eyebrow">SUPPORT</p><h1>Help</h1><div class="panel"><h2>Getting started</h2><p>Use Explore to choose a game. Open the WorldForge Client on any supported device before selecting Play. Use Open Studio to launch the Windows Studio application.</p><p>Mobile players install the Android or iOS Client, then return to the game page and tap Play.</p></div></section>
 </main>
 <footer>WorldForge <span>Build your world.</span></footer>
 <script src="js/app.js"></script>
