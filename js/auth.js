@@ -29,13 +29,17 @@
     const signedIn = !!user;
     $('authSignedOut').hidden = signedIn;
     $('authSignedIn').hidden = !signedIn;
+    if ($('authBenefits')) $('authBenefits').hidden = signedIn;
     const label = signedIn ? (username || user.user_metadata?.username || user.email?.split('@')[0] || 'Account') : 'Sign in';
-    if ($('accountNav')) $('accountNav').textContent = label;
+    if ($('accountNav')) $('accountNav').textContent = signedIn ? `✓ ${label}` : 'Sign in';
+    if ($('accountNav')) $('accountNav').classList.toggle('is-signed-in', signedIn);
     if (signedIn) {
       $('profileName').textContent = `Welcome, ${label}!`;
       $('profileEmail').textContent = user.email || '';
-      $('profileStatus').textContent = user.email_confirmed_at ? 'Your email is verified and your session is active.' : 'Check your inbox to verify your email address.';
+      $('profileAvatar').textContent = (label.trim()[0] || 'W').toUpperCase();
+      $('profileStatus').textContent = user.email_confirmed_at ? 'Email verified · You are signed in on this device.' : 'Your session is active. Please verify your email address.';
     }
+    document.body.classList.toggle('worldforge-signed-in', signedIn);
   }
   async function profileUsername(user) {
     const fallback = user.user_metadata?.username || user.email?.split('@')[0] || 'Player';
@@ -117,6 +121,25 @@
     $('forgotPassword')?.addEventListener('click', resetPassword);
     $('signOutButton')?.addEventListener('click', signOut);
     setMode('signin');
+    const settingIds = ['fps','volume','contrast','largeText','reducedMotion'];
+    settingIds.forEach(id => {
+      const el = $(id);
+      if (!el) return;
+      const stored = localStorage.getItem('wf_' + id);
+      if (stored !== null) {
+        if (el.type === 'checkbox') el.checked = stored === 'true';
+        else el.value = stored;
+      }
+      const save = () => {
+        localStorage.setItem('wf_' + id, el.type === 'checkbox' ? String(el.checked) : el.value);
+        if (id === 'contrast') document.body.classList.toggle('high-contrast', el.checked);
+        if (id === 'largeText') document.body.classList.toggle('large-text', el.checked);
+        if (id === 'reducedMotion') document.documentElement.style.scrollBehavior = el.checked ? 'auto' : 'smooth';
+      };
+      el.addEventListener('change', save);
+      if (id === 'volume') el.addEventListener('input', () => { $('volumeValue').textContent = el.value + '%'; localStorage.setItem('wf_volume', el.value); });
+      if (id === 'contrast' || id === 'largeText') save();
+    });
     if (!url || !key || /PASTE_YOUR|YOUR-PROJECT|YOUR_PUBLIC_KEY/i.test(url + key)) {
       message('Supabase is not configured in config.js yet. Your existing project URL and public publishable/anon key are required.');
       return;
