@@ -1,0 +1,17 @@
+{
+  "name": "worldforge-windows-client",
+  "version": "0.2.0",
+  "description": "WorldForge native Windows player client",
+  "main": "main.cjs",
+  "scripts": {"start":"electron .","dist":"electron-builder --win nsis"},
+  "devDependencies": {"electron":"^35.0.0","electron-builder":"^26.0.12"},
+  "build": {
+    "appId":"com.worldforge.client",
+    "productName":"WorldForge Client",
+    "directories":{"output":"dist"},
+    "files":["main.cjs","package.json"],
+    "extraResources":[{"from":"../../ios-client","to":"worldforge-web/ios-client"},{"from":"../../config.js","to":"worldforge-web/config.js"}],
+    "win":{"target":[{"target":"nsis","arch":["x64"]}],"artifactName":"WorldForge-Client-Setup-${version}.${ext}"},
+    "nsis":{"oneClick":false,"perMachine":false,"allowToChangeInstallationDirectory":true,"createDesktopShortcut":true,"createStartMenuShortcut":true}
+  }
+}
