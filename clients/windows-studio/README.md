@@ -1,2 +1,5 @@
-<h1>Windows WorldForge Studio — implementation notes</h1>
-<p>Required behavior: launch normally to Studio home; website Open Studio action can launch the installed app using a registered, verified app-link mechanism. Include project manager, 3D editor, Explorer, Properties, tools, scripting, preview/testing, save/publish. Installer not included.</p>
+# Windows WorldForge Studio
+
+Native Windows Studio source is in `windows/studio/`. The current starter editor includes a 3D viewport, Explorer, basic part creation/deletion, editable position/name properties, and JSON project export. Build it on Windows with `npm install` then `npm run dist`, or use `.github/workflows/windows-installers.yml`.
+
+This is an early Studio foundation, not the complete creator experience. Block scripting, local scripts, animation, advanced selection/move tools, cloud projects, publish flow, and client preview integration remain to be built. The installer `.exe` is built by CI; it is not included in this source ZIP.
