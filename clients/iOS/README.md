@@ -1,2 +1,5 @@
-<h1>iOS WorldForge Client — implementation notes</h1>
-<p>Build a native iOS app and distribute through Apple&#39;s supported signing and distribution process. Website game page -&gt; Play -&gt; Universal Link opens installed Client with a validated launch token. Implement joystick, jump, drag camera, pinch zoom, health and animation states. An arbitrary file download is not equivalent to a signed iOS app. App build not included.</p>
+# iOS WorldForge Client
+
+The `ios-client/` directory is now the universal installable web client (PWA), usable on iPhone, iPad, Android devices, tablets, and supported desktop browsers. On iPhone/iPad, open in Safari and use Share -> Add to Home Screen. On Android/desktop, use the browser's Install app option when offered, or its menu -> Add to Home Screen.
+
+This is not a signed native IPA. Native iOS distribution would require Apple's supported signing and distribution process.
